@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吉他和弦图生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎸 吉他和弦图生成器</h1>
+            <p class="subtitle">查看、搜索、自定义和弦指法</p>
+        </header>
+
+        <main class="main-content">
+            <div class="left-panel">
+                <div class="chord-display-card">
+                    <div class="chord-name-display">
+                        <span id="currentChordName">C</span>
+                        <span id="currentChordFullName" class="full-name">C Major</span>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="chordCanvas" width="320" height="400"></canvas>
+                    </div>
+                    <div class="chord-matched" id="matchedChords">
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="toggleHandBtn">
+                        <span class="icon">🤚</span>
+                        <span id="handModeText">左手模式</span>
+                    </button>
+                    <button class="btn btn-secondary" id="exportBtn">
+                        <span class="icon">📥</span>
+                        导出PNG
+                    </button>
+                    <button class="btn btn-outline" id="clearBtn">
+                        <span class="icon">🔄</span>
+                        清除
+                    </button>
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索和弦名称 (如: C, Am, G7)...">
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div class="chord-list-header">
+                    <span>内置和弦库</span>
+                    <span class="count" id="chordCount">24</span>
+                </div>
+
+                <div class="chord-list" id="chordList">
+                </div>
+
+                <div class="instructions">
+                    <h3>💡 使用说明</h3>
+                    <ul>
+                        <li>点击和弦列表查看标准和弦图</li>
+                        <li>点击指板上方的弦切换：开放弦 ○ / 不弹 ✕</li>
+                        <li>点击品格位置设置按弦点</li>
+                        <li>系统会自动识别可能的和弦名称</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>纯前端吉他和弦工具 | 直接打开 index.html 即可使用</p>
+        </footer>
+    </div>
+
+    <script src="chords.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
